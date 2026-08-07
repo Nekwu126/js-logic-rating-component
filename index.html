@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact form</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+  <main class="page">
+    <form class="card" id="contact-form" novalidate>
+      <h1 class="card__title">Contact Us</h1>
+
+      
+      <div class="name-row">
+        <div class="field">
+          <label for="first-name">First Name <span class="required-mark" aria-hidden="true">*</span></label>
+          <input type="text" id="first-name" name="first-name" required aria-describedby="first-name-error">
+          <p class="error-message" id="first-name-error" role="alert">This field is required</p>
+        </div>
+
+        <div class="field">
+          <label for="last-name">Last Name <span class="required-mark" aria-hidden="true">*</span></label>
+          <input type="text" id="last-name" name="last-name" required aria-describedby="last-name-error">
+          <p class="error-message" id="last-name-error" role="alert">This field is required</p>
+        </div>
+      </div>
+
+     
+      <div class="field">
+        <label for="email">Email Address <span class="required-mark" aria-hidden="true">*</span></label>
+        <input type="email" id="email" name="email" required aria-describedby="email-error">
+        <p class="error-message" id="email-error" role="alert">This field is required</p>
+      </div>
+
+      <!-- Query type -->
+      <fieldset class="field" id="query-type-group" aria-describedby="query-type-error">
+        <legend>Query Type <span class="required-mark" aria-hidden="true">*</span></legend>
+
+        <div class="radio-row">
+          <label class="radio-option" for="query-general">
+            <input type="radio" id="query-general" name="query-type" value="General Enquiry" required>
+            <span class="radio-custom" aria-hidden="true"></span>
+            General Enquiry
+          </label>
+
+          <label class="radio-option" for="query-support">
+            <input type="radio" id="query-support" name="query-type" value="Support Request" required>
+            <span class="radio-custom" aria-hidden="true"></span>
+            Support Request
+          </label>
+        </div>
+
+        <p class="error-message" id="query-type-error" role="alert">Please select a query type</p>
+      </fieldset>
+
+    
+      <div class="field">
+        <label for="message">Message <span class="required-mark" aria-hidden="true">*</span></label>
+        <textarea id="message" name="message" rows="4" required aria-describedby="message-error"></textarea>
+        <p class="error-message" id="message-error" role="alert">This field is required</p>
+      </div>
+
+      <!-- Consent -->
+      <div class="field checkbox-field">
+        <label class="checkbox-option" for="consent">
+          <input type="checkbox" id="consent" name="consent" required aria-describedby="consent-error">
+          <span class="checkbox-custom" aria-hidden="true"></span>
+          I consent to being contacted by the team <span class="required-mark" aria-hidden="true">*</span>
+        </label>
+        <p class="error-message" id="consent-error" role="alert">To submit this form, please consent to being contacted</p>
+      </div>
+
+      <button type="submit" class="submit-btn">Submit</button>
+    </form>
+  </main>
+
+
+  <div class="toast" id="success-toast" role="status" aria-live="polite" hidden>
+    <div class="toast__header">
+      <img src="./assets/images/icon-success-check.svg" alt="" class="toast__icon">
+      <p class="toast__title">Message Sent!</p>
+    </div>
+    <p class="toast__body">Thanks for completing the form. We'll be in touch soon!</p>
+  </div>
+
+  
+
+  <script src="./script.js"></script>
+</body>
+</html>
